@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026女性主理人潜能诊断</title>
+    <style>
+        :root {
+            --primary-color: #8E44AD; /* 复旦紫/女性力量 */
+            --secondary-color: #F4ECF7;
+            --text-color: #333;
+            --bg-color: #FAFAFA;
+            --accent-color: #D35400;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: linear-gradient(135deg, #8E44AD 0%, #9B59B6 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .header p {
+            margin: 8px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .question-card {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .question-card.active {
+            display: block;
+        }
+        .question-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            line-height: 1.5;
+            color: #2c3e50;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            text-align: left;
+            font-size: 15px;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .option-btn:hover, .option-btn:active {
+            background-color: var(--secondary-color);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        .option-btn .tag {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            border-radius: 50%;
+            background: #f0f0f0;
+            margin-right: 12px;
+            font-size: 12px;
+            color: #999;
+            font-weight: bold;
+        }
+        .option-btn:hover .tag {
+            background: var(--primary-color);
+            color: white;
+        }
+        .progress-bar {
+            height: 4px;
+            background: #eee;
+            margin-bottom: 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 20%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Result Page Styles */
+        .result-page {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+            padding-bottom: 40px;
+        }
+        .result-header {
+            background: var(--secondary-color);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .result-tag {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            border: 1px solid var(--primary-color);
+        }
+        .result-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        .analysis-box {
+            background: #fff;
+            padding: 0 10px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .analysis-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        .quote-box {
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+            padding: 15px;
+            background: #fffbe6;
+            border-radius: 8px;
+            border: 1px solid #ffe58f;
+            margin-bottom: 20px;
+        }
+        .quote-label {
+            font-weight: bold;
+            color: #d48806;
+            font-style: normal;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(142, 68, 173, 0.3);
+            transition: transform 0.1s;
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        .btn-secondary {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: white;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 300px;
+            width: 80%;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #aaa;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .qr-image {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            margin-top: 10px;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .loading {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" style="width: 20%"></div>
+    </div>
+
+    <div class="header" id="header">
+        <h1>2026女性主理人潜能诊断</h1>
+        <p>5道题测出你的进化方向</p>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3>长按识别二维码</h3>
+            <p style="color:#666;font-size:14px;margin-bottom:15px">加入【主理人2026进化圈】</p>
+            <img id="qrImage" src="" alt="社群二维码" class="qr-image">
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Questions -->
+        <div id="quiz-container">
+            <!-- Q1 -->
+            <div class="question-card active" data-q="1">
+                <div class="question-title">1. 您对“用AI赋能个人品牌”的理解？</div>
+                <div class="option-btn" onclick="selectOption('A')"><span class="tag">A</span>概念模糊，想学但无从下手</div>
+                <div class="option-btn" onclick="selectOption('B')"><span class="tag">B</span>尝试过基础工具（如ChatGPT写文案）</div>
+                <div class="option-btn" onclick="selectOption('C')"><span class="tag">C</span>系统学习过1-2种AI应用场景</div>
+                <div class="option-btn" onclick="selectOption('D')"><span class="tag">D</span>已将AI融入工作流（如设计/用户分析）</div>
+            </div>
+            
+            <!-- Q2 -->
+            <div class="question-card" data-q="2">
+                <div class="question-title">2. 您如何定义自己的“核心竞争力”？</div>
+                <div class="option-btn" onclick="selectOption('A')"><span class="tag">A</span>专业能力过硬但不会表达</div>
+                <div class="option-btn" onclick="selectOption('B')"><span class="tag">B</span>有独特经历但未形成IP标签</div>
+                <div class="option-btn" onclick="selectOption('C')"><span class="tag">C</span>有个人定位但传播力不足</div>
+                <div class="option-btn" onclick="selectOption('D')"><span class="tag">D</span>已建立可复制的知识产品</div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-card" data-q="3">
+                <div class="question-title">3. 面对新趋势（如短视频/社群经济），您？</div>
+                <div class="option-btn" onclick="selectOption('A')"><span class="tag">A</span>观望，等别人验证后再跟进</div>
+                <div class="option-btn" onclick="selectOption('B')"><span class="tag">B</span>尝试但效果不佳</div>
+                <div class="option-btn" onclick="selectOption('C')"><span class="tag">C</span>小步试错中积累经验</div>
+                <div class="option-btn" onclick="selectOption('D')"><span class="tag">D</span>快速调整业务拥抱变化</div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-card" data-q="4">
+                <div class="question-title">4. 您认为2026年主理人最需突破的是？</div>
+                <div class="option-btn" onclick="selectOption('A')"><span class="tag">A</span>技术工具应用</div>
+                <div class="option-btn" onclick="selectOption('B')"><span class="tag">B</span>内容创作能力</div>
+                <div class="option-btn" onclick="selectOption('C')"><span class="tag">C</span>商业思维升级</div>
+                <div class="option-btn" onclick="selectOption('D')"><span class="tag">D</span>心力韧性建设</div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-card" data-q="5">
+                <div class="question-title">5. 冯平说“人是动态的此在”，您对转型的态度？</div>
+                <div class="option-btn" onclick="selectOption('A')"><span class="tag">A</span>恐惧风险，维持现状更安全</div>
+                <div class="option-btn" onclick="selectOption('B')"><span class="tag">B</span>想改变但缺乏路径</div>
+                <div class="option-btn" onclick="selectOption('C')"><span class="tag">C</span>在现有领域持续精进</div>
+                <div class="option-btn" onclick="selectOption('D')"><span class="tag">D</span>主动寻找第二曲线</div>
+            </div>
+        </div>
+
+        <!-- Result Loading -->
+        <div class="loading" id="loading">
+            <div class="text-center">
+                <div class="spinner"></div>
+                <p style="margin-top:15px;color:#666;font-size:14px;">正在分析您的潜能模型...</p>
+            </div>
+        </div>
+
+        <!-- Result Page -->
+        <div class="result-page" id="result-page">
+            <div class="result-header">
+                <div class="result-tag">潜能等级</div>
+                <div class="result-title" id="result-title">觉醒期</div>
+            </div>
+            
+            <div class="analysis-box">
+                <div class="quote-box">
+                    <span class="quote-label">💡 梁永安金句</span>
+                    <span id="result-quote">“未来的世界贵在差异，阅己悦己越己”</span>
+                </div>
+                
+                <div class="analysis-text">
+                    <strong style="color:#2c3e50;display:block;margin-bottom:8px;">诊断分析：</strong>
+                    <span id="result-desc">您的优势是专注，需突破“安全区思维”。</span>
+                </div>
+            </div>
+
+            <a href="#" class="btn-primary" id="btn-main">预约《下期名额》：领取课程精华+工具包</a>
+            <a href="#" class="btn-secondary" id="btn-sub">加入【主理人2026进化圈】群</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Configuration
+    const CONFIG = {
+        // 麦客CRM报名表链接
+        FORM_URL: "http://u4gz7t9lh2lfejww.mikecrm.com/YJpHx19", 
+        
+        // 社群二维码图片文件名
+        COMMUNITY_QR_IMAGE: "qrcode.jpg"
+    };
+
+    // State
+    let currentQ = 1;
+    const answers = { A: 0, B: 0, C: 0, D: 0 };
+    const totalQ = 5;
+
+    // Logic Data
+    const RESULTS = {
+        'A': {
+            level: '觉醒期', // Report Template: A居多：觉醒期
+            desc: '稳健型 - 您的优势是专注，需突破“安全区思维”。',
+            quote: '“未来的世界贵在差异，阅己悦己越己”'
+        },
+        'B': {
+            level: '探索期', // Inferred based on "探索型"
+            desc: '探索型 - 您有好奇心，需建立目标聚焦力。',
+            quote: '“好奇心是探索世界的钥匙，但只有聚焦，才能把这把钥匙变成开启未来的力量。”'
+        },
+        'C': {
+            level: '进化期', // Inferred based on "进击型"
+            desc: '进击型 - 您把握趋势，可加速资源整合。',
+            quote: '“不仅要看见趋势，更要成为趋势的一部分。整合，是强者的游戏。”'
+        },
+        'D': {
+            level: '破局期', // Inferred based on "颠覆型"
+            desc: '颠覆型 - 您是创新引擎，潜力在生态构建。',
+            quote: '“打破规则的人，往往也是创造新规则的人。未来的主理人，是生态的构建者。”'
+        }
+    };
+
+    function selectOption(option) {
+        // Record Answer
+        answers[option]++;
+        
+        // Progress
+        if (currentQ < totalQ) {
+            currentQ++;
+            updateUI();
+        } else {
+            showResult();
+        }
+    }
+
+    function updateUI() {
+        // Update Progress Bar
+        const percent = (currentQ / totalQ) * 100;
+        document.querySelector('.progress-fill').style.width = percent + '%';
+        
+        // Switch Card
+        document.querySelectorAll('.question-card').forEach(el => el.classList.remove('active'));
+        document.querySelector(`.question-card[data-q="${currentQ}"]`).classList.add('active');
+    }
+
+    function showResult() {
+        // Hide Quiz
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('header').style.display = 'none';
+        document.getElementById('progressBar').style.display = 'none';
+        
+        // Show Loading
+        const loading = document.getElementById('loading');
+        loading.style.display = 'flex';
+
+        // Calculate Result
+        // Find max value key
+        let maxKey = Object.keys(answers).reduce((a, b) => answers[a] > answers[b] ? a : b);
+        const resultData = RESULTS[maxKey];
+
+        // Simulate Analysis Delay
+        setTimeout(() => {
+            loading.style.display = 'none';
+            renderResultPage(resultData, maxKey);
+        }, 1500);
+    }
+
+    function renderResultPage(data, typeKey) {
+        const page = document.getElementById('result-page');
+        page.style.display = 'block';
+
+        document.getElementById('result-title').textContent = data.level;
+        document.getElementById('result-desc').textContent = data.desc;
+        document.getElementById('result-quote').textContent = data.quote;
+
+        // Configure Buttons
+        const mainBtn = document.getElementById('btn-main');
+        // Clean URL
+        let cleanUrl = CONFIG.FORM_URL.replace("）", "").replace(")", "");
+        mainBtn.href = `${cleanUrl}?type=${encodeURIComponent(data.level)}`;
+        
+        const subBtn = document.getElementById('btn-sub');
+        subBtn.href = "javascript:void(0)";
+        subBtn.onclick = showQRModal;
+    }
+
+    // Modal Functions
+    function showQRModal() {
+        const modal = document.getElementById('qrModal');
+        const img = document.getElementById('qrImage');
+        img.src = CONFIG.COMMUNITY_QR_IMAGE;
+        modal.style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById('qrModal').style.display = "none";
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('qrModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
